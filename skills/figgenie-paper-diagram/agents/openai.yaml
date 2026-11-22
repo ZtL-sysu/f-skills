@@ -1,0 +1,6 @@
+interface:
+  display_name: "FigGenie Paper Diagram"
+  short_description: "Draw publication-quality paper architecture, mechanism, and Figure 1 diagrams"
+  default_prompt: "Use $figgenie-paper-diagram to create a publication-quality SVG paper figure with the appropriate venue layout, exemplars, and a caption draft."
+policy:
+  allow_implicit_invocation: true

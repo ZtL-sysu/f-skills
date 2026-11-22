@@ -14,6 +14,7 @@ Public collection of the currently installed `f-*` Codex skills plus the native 
 - `f-holdle-v10`: execute the frozen HOLDLE v10 composite-champion configuration and rolling tests.
 - `spark-task-delegator`: delegate substantial independent work to native Luna with medium reasoning when beneficial; keep complex judgment and final synthesis in the primary agent.
 - [`research-github-sync`](skills/research-github-sync/SKILL.md): lightweight multi-agent collaboration and research memory — one shared `AGENTS.md` entry plus three collaboration documents, with ordinary Git sync.
+- [`figgenie-paper-diagram`](skills/figgenie-paper-diagram/SKILL.md): publication-quality paper architecture, mechanism, and Figure 1 / teaser diagrams as SVG, PDF, and editable PPTX. Imported from [Sleepy-Avacado/FigGenie-paper-diagram-skill](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill); see its [provenance](skills/figgenie-paper-diagram/PROVENANCE.md) for licensing and attribution.
 
 Each skill is stored under `skills/<skill-name>/` and retains its `SKILL.md` and any scripts, references, assets, and UI metadata it needs.
 
