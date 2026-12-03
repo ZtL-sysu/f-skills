@@ -18,6 +18,8 @@ Public collection of the currently installed `f-*` Codex skills plus the native 
 - [`figgenie-paper-diagram`](skills/figgenie-paper-diagram/SKILL.md): publication-quality paper architecture, mechanism, and Figure 1 / teaser diagrams as SVG, PDF, and editable PPTX. Imported from [Sleepy-Avacado/FigGenie-paper-diagram-skill](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill); see its [provenance](skills/figgenie-paper-diagram/PROVENANCE.md) for licensing and attribution.
 - [`f-github-fullpaper-upload`](skills/f-github-fullpaper-upload/SKILL.md): sync and upload finished research manuscripts (clean LaTeX sources, compiled PDF, code, experiment ledgers, CCFA review reports, and verified submission ZIPs) to the private `full-paper` multi-machine repository while enforcing its `README.md` layout, secret/size hygiene, clean-rebuild, and SHA-256 gates.
 
+- [`chaoxing-experiment-grading`](skills/chaoxing-experiment-grading/SKILL.md): review each submitted experiment report in the logged-in browser, grade it against the requested rubric, submit, and verify the pending count.
+
 Each skill is stored under `skills/<skill-name>/` and retains its `SKILL.md` and any scripts, references, assets, and UI metadata it needs.
 
 ### Shared research and handoffs
