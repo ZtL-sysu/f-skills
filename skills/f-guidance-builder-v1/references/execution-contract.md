@@ -1,6 +1,6 @@
 # Execution and evidence contract
 
-Use this reference at run startup, resume, correction, and final delivery. The ordered stages in `assets/pipeline-definition.json` are the machine-readable authority; the numbered workflow supplies each stage's substantive gate. Keep a human-readable Markdown ledger alongside `pipeline-state.json`. JSON controls structural readiness; neither a hash nor a successful validator proves scientific, factual, or visual correctness.
+Use this reference at run startup, resume, correction, and final delivery. The ordered stages in `assets/pipeline-definition.json` are the machine-readable authority; the numbered workflow supplies each stage's substantive gate. Keep a human-readable Markdown ledger alongside `pipeline-state.json`. Follow [stage acceptance](stage-acceptance.md) for executable checks and independent review receipts.
 
 ## Startup and authority
 
@@ -41,7 +41,7 @@ Use stable, versioned outputs for accepted stages. Do not hash a mutable shared 
 
 Keep required final acceptance. Recheck changed outputs and their dependents; broaden checks when shared code, data, renderer, template, environment, or acceptance rules change. Unchanged valid experiment results do not need retraining after prose edits. A global visual-style change requires global visual review. A final distributed archive still needs its required clean-extraction test.
 
-During a substantial stage, use the installed `spark-task-delegator` only if independent read-heavy work can run alongside useful primary work. Respect its current model/effort policy and one-writer rule; this workflow does not override it. Do not parallelize canonical stages. Give a reviewer frozen inputs and record `review_execution: same-agent-role-pass | independent-agent`; skill switching or multiple simulated personas alone is not independent-agent review. The primary agent owns scientific judgment and final acceptance.
+Use a fresh independent subagent for every required judgment rubric, with frozen read-only evidence and a native execution reference. The stage executor owns repairs; independent reviewers own subjective verdicts. Do not parallelize canonical stages.
 
 ## Official basis
 

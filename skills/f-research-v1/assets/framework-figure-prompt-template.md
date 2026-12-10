@@ -1,44 +1,16 @@
-# GPT Overall Framework Figure Prompt Template
+# Overall Figure 1 generation prompt
 
-Create Figure 1: a clean publication-ready overall framework/architecture diagram in the user's provided reference-template style and in the style of a modern ML paper pipeline figure. This figure is generated directly with GPT image generation (`image2` in the user's wording), not with Nature figure skills.
+Draw a publication-ready diagram on a wide white canvas. Match the supplied author style reference, with restrained pastel role colors, consistent thin strokes and legible labels. Use short uppercase group headers and rounded module boxes for a pipeline. Use aligned roles or comparable panels where the scientific mechanism requires it.
 
-Style requirements:
-- Wide landscape scientific diagram, white background.
-- Left-to-right pipeline with bold uppercase column headers.
-- Rounded rectangles with thin black outlines.
-- Pastel module colors: gray inputs, pale blue encoders, pale orange fusion, pale teal backbone, stronger orange outputs, dashed red diagnostics.
-- Straight black connector arrows with explicit branch/merge points.
-- Small technical icons inside boxes, such as grids, node graphs, waveforms, feature tiles, bar traces, or heatmaps where appropriate.
-- Include concise mathematical/tensor labels on arrows where useful.
-- Include a bottom legend explaining color categories and dashed diagnostic boxes.
-- Keep labels legible and professional. No photorealism, no 3D, no marketing poster style.
+- Main takeaway a reader should see immediately [FILL]
+- Chosen composition and reading path [pipeline / aligned comparison / conceptual overview / worked example]
+- Verified inputs and outputs [FILL]
+- Focal mechanism and meaningful intermediate state [FILL]
+- Arrow directions, branch/merge points and any training-only path [FILL]
+- One worked example, when it clarifies the mechanism [FILL or omit]
+- Role colors, glyphs and legend entries [FILL]
+- Exact visible label allowlist [FILL]
+- Essential displayed expression [empty by default, at most one short verified expression]
+- Publication insertion width and anticipated crop [FILL]
 
-Paper-specific content:
-- Paper title/topic: [FILL]
-- Core method name: [FILL]
-- Inputs: [FILL]
-- Encoder modules: [FILL]
-- Fusion modules: [FILL]
-- Main backbone/core algorithm: [FILL]
-- Output heads/decoders: [FILL]
-- Diagnostics/auxiliary outputs: [FILL]
-- Key symbols to show on arrows: [FILL]
-- Final outputs: [FILL]
-
-Composition:
-- Column 1 header: [FILL]
-- Column 2 header: [FILL]
-- Column 3 header: [FILL]
-- Column 4 header: [FILL]
-- Optional column 5 header: [FILL]
-
-Visible text allowlist:
-- Show only verified inputs/outputs, actual method modules, variables, tensor dimensions, training/inference relations, and scientific evaluation conditions.
-- Never show skill names, prompt titles, stage labels, review/audit or PASS status, tool-generation instructions, production requirements, or file paths.
-- Route genuine tool-use disclosure through author/journal policy; do not copy prompt or production notes into the image or caption.
-
-Important:
-- The diagram must match the actual paper and not invent modules.
-- Use short labels, not paragraph text.
-- The result should look like a framework figure for a NeurIPS/ICML/Nature Machine Intelligence paper.
-- This is the whole-paper overall figure, not a data result plot.
+Make the focal mechanism visually dominant. Use the exact approved labels. Use short variable or tensor labels only when they carry information. Place equations, derivations and detailed definitions in the manuscript text. Add a compact legend for meaningful visual encodings. Exclude placeholder text, production labels, decorative effects, fabricated modules and unsupported numeric claims.

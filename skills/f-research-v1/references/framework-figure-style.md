@@ -1,60 +1,23 @@
-# Framework Figure Style
+# Figure 1 overview and framework standard
 
-Use this style for the GPT-generated framework/architecture figure. It is based on the user's provided reference image: a clean, paper-ready technical pipeline diagram with labeled modules, arrows, pastel blocks, mathematical annotations, and a legend.
+Read the complete current draft and the accepted method evidence. State the one mechanism the reader should understand from Figure 1. Draw the verified inputs, central operation, outputs, and only the connections needed to explain that contribution. Write down the intended reading path, panel roles and exact labels before generating.
 
-## Visual Layout
+Use the image-generation capability available in the current runtime. Prefer the active model's native image tool when it can produce the required diagram, or use a configured image tool appropriate for scientific labels and reference-image conditioning. Record the actual tool/model when exposed, prompt, reference inputs and accepted output in Figure 1 evidence. Resolve tool availability at execution time. Nature skills remain the route for quantitative plots. Figure 1 uses image generation. If no suitable image tool is available, record a blocker for the applicable Figure 1 gate.
 
-- Wide landscape aspect ratio, about 16:9 or wider.
-- White background with no decorative gradients, bokeh, or 3D effects.
-- Left-to-right pipeline with 4-5 titled columns, such as `INPUTS`, `ENCODERS`, `FUSION + BACKBONE`, `HEADS`, `OUTPUTS`.
-- Bold uppercase column headers above the modules.
-- Rounded rectangles with thin black strokes.
-- Straight black connector arrows; branch and merge points should be explicit.
-- Small technical icons inside modules where useful: grids, graphs, nodes, waveforms, bars, heatmaps, feature patches.
-- A bottom legend explaining color families and line styles.
+## Composition learned from the gallery
 
-## Color Language
+Use the [Top-Conf Figure Gallery](https://topconf-paper-figure-gallery.cn/) to find relevant examples. Inspect the original figures and choose the composition that best explains the paper's actual mechanism. Record which visual rule transferred and why. Draw original content and use examples for layout reasoning.
 
-Use restrained pastel families:
+- **Pipeline or worked example.** [HuggingGPT, Figure 1](https://openreview.net/pdf/64b3f109074d26006367a3456f7c4f658a8db9b8.pdf#page=2) makes a multistage system concrete by tracing a single request to visible outputs. Use one verified case when a generic chain of blocks would obscure what changes.
+- **Contrast and branch structure.** [Tree of Thoughts, Figure 1](https://openreview.net/pdf?id=5Xc1ecxO1h#page=2) keeps comparable inputs and outputs aligned across panels, letting branching and exploration carry the main difference. Use a shared visual grammar for genuine comparisons.
+- **Conceptual or interface overview.** [SWE-agent, Figure 1](https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf#page=2) isolates the interface as the scientific focus. Give the novel operation visual priority and leave detailed internals for the Methods or a separate mechanism figure when needed.
 
-- light gray/white for inputs;
-- pale blue for graph or text/image encoders;
-- pale teal/cyan for temporal, spiking, or sequence backbone;
-- pale purple for local/context features;
-- pale orange for fusion modules;
-- stronger orange for output or decision heads;
-- dashed red outline for diagnostics, auxiliary losses, or analysis outputs.
+## Visual and scientific acceptance
 
-Keep the palette soft and publication-like. Avoid neon colors, glossy buttons, shadows that look like UI cards, or infographic clutter.
+- Preserve the author's reference style where provided. The default is a wide white canvas with restrained pastels, thin consistent strokes, rounded module blocks, direct arrows and meaningful technical glyphs. Use a left-to-right 4–5 column pipeline with short uppercase headers when the method fits that structure. Aligned panels, role lanes or one focused inset are valid when they make the mechanism easier to follow.
+- Keep module, arrow and label meanings consistent. Use color and line styles for real roles, distinguish auxiliary from main paths, and provide a compact legend for encodings that need explanation. Retain a bottom legend when the author reference calls for it. Use spacing and hierarchy to identify the main path at final print size.
+- Default to zero displayed equations. Permit at most one short verified expression when the central mechanism cannot be communicated adequately with a label or graphic. Short variable names and tensor dimensions on arrows may stay if they aid reading. Place derivations, loss terms, and full definitions in the text.
+- Allow visible text for verified inputs, outputs, modules, variables, tensor dimensions, training/inference relations and evaluation conditions. Exclude prompt text, production stages, skill names, file paths and audit markings. Match spelling, capitalization and arrows to the approved labels and method.
+- Caption the scientific transformation and what the reader should learn. Insert the figure near its first substantive interpretation. Apply independent review to both the raster and the actual embedded figure at publication size. Check content and arrow fidelity, crop, contrast, typographic legibility, equation limit, and caption alignment. Save an inventory of visible text and displayed expressions as measurement evidence. The reviewer verifies that inventory against the image. Regenerate or revise the affected figure if any required check fails.
 
-## Visible Text Allowlist
-
-Visible labels may name verified inputs/outputs, actual method modules, variables, tensor dimensions, training/inference relationships, and scientific evaluation conditions. Do not show skill names, generation instructions, prompt titles, P/S stage labels, review/audit status, PASS labels, production requirements, or file paths. Tool-use disclosures follow author/journal requirements separately and are not copied from production notes into the figure or caption. If the study itself investigates a workflow system, show its actual scientific components.
-
-## Technical Labeling
-
-Include:
-
-- short module names with one-line parenthetical explanations;
-- tensor/graph symbols near arrows when helpful, such as `G`, `h`, `z`, `f_fused`, `(N x D)`;
-- clear output labels;
-- diagnostic or auxiliary boxes only if the paper discusses them.
-
-Do not include unsupported equations or metrics. The figure must reflect the final manuscript.
-
-## GPT Image Prompt Pattern
-
-Use `assets/framework-figure-prompt-template.md` and fill it from the completed paper. The prompt should explicitly ask for an editable-looking scientific architecture diagram, not a poster or marketing illustration.
-
-Keep the generated label list separate from prompt instructions. Check the list against this allowlist and visually inspect the rendered image; if visual inspection is unavailable, record that verification as pending rather than passed.
-
-After generation, inspect the image:
-
-- Are all main modules present?
-- Does the left-to-right flow match the method?
-- Are labels legible?
-- Are arrows coherent?
-- Is the bottom legend present?
-- Does it match the reference style without copying its domain-specific content?
-
-Regenerate if any answer is no.
+Use [the model-independent prompt template](../assets/framework-figure-prompt-template.md).

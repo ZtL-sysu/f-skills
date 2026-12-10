@@ -35,5 +35,579 @@
     "passed",
     "blocked",
     "superseded"
-  ]
+  ],
+  "quality_gates": {
+    "P0": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "outside_root_paths",
+          "missing_startup_artifacts"
+        ],
+        "review": []
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "outside_root_paths",
+          "missing_startup_artifacts"
+        ],
+        "review": []
+      }
+    },
+    "P1": {
+      "empirical": {
+        "files": [],
+        "zero": [],
+        "review": [
+          "guidance_completeness"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [],
+        "review": [
+          "guidance_completeness"
+        ]
+      }
+    },
+    "P1A": {
+      "empirical": {
+        "files": [
+          "strong-result-feasibility-lock.md"
+        ],
+        "zero": [
+          "uncovered_claims"
+        ],
+        "review": [
+          "calibrated_feasibility"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "uncovered_theorem_claims"
+        ],
+        "review": [
+          "theory_profile_P1A"
+        ]
+      }
+    },
+    "P1B": {
+      "empirical": {
+        "files": [
+          "ccfa-pre-experiment-review.md",
+          "ccfa-pre-experiment-integrity.md"
+        ],
+        "zero": [
+          "unresolved_fatal_concerns"
+        ],
+        "review": [
+          "novelty_soundness_planned_evidence"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unresolved_fatal_concerns"
+        ],
+        "review": [
+          "theory_profile_P1B"
+        ]
+      }
+    },
+    "P2": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "failed_setup_checks"
+        ],
+        "review": [
+          "protocol_and_device_fit"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_proof_protocol_fields"
+        ],
+        "review": [
+          "theory_profile_P2"
+        ]
+      }
+    },
+    "P3": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_direct_baselines"
+        ],
+        "review": [
+          "baseline_fairness_and_substitution"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_theorem_comparators"
+        ],
+        "review": [
+          "theory_profile_P3"
+        ]
+      }
+    },
+    "P3A": {
+      "empirical": {
+        "files": [
+          "ccfa-baseline-evidence-review.md",
+          "ccfa-baseline-numeric-audit.md"
+        ],
+        "zero": [
+          "numeric_mismatches"
+        ],
+        "review": [
+          "baseline_stop_loss"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unresolved_counterexamples"
+        ],
+        "review": [
+          "theory_profile_P3A"
+        ]
+      }
+    },
+    "P4": {
+      "empirical": {
+        "files": [
+          "experiment-traceability.md"
+        ],
+        "zero": [
+          "unfinished_experiments"
+        ],
+        "review": [
+          "experiment_validity"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unfinished_proof_obligations"
+        ],
+        "review": [
+          "theory_profile_P4"
+        ]
+      }
+    },
+    "P5": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_reproducibility_artifacts"
+        ],
+        "review": [
+          "target_and_measurement_alignment"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unproved_main_theorems"
+        ],
+        "review": [
+          "theory_profile_P5"
+        ]
+      }
+    },
+    "P5A": {
+      "empirical": {
+        "files": [
+          "ccfa-pre-draft-scientific-review.md",
+          "ccfa-pre-draft-integrity-audit.md",
+          "ccfa-pre-draft-action-ledger.md"
+        ],
+        "zero": [
+          "unresolved_fatal_concerns"
+        ],
+        "review": [
+          "scientific_quality",
+          "claim_support"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unresolved_fatal_concerns"
+        ],
+        "review": [
+          "theory_profile_P5A"
+        ]
+      }
+    },
+    "P6": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_outline_sections",
+          "missing_evidence_mappings"
+        ],
+        "review": [
+          "outline_and_evidence_logic"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_outline_sections",
+          "missing_evidence_mappings"
+        ],
+        "review": [
+          "outline_and_evidence_logic"
+        ]
+      }
+    },
+    "P7": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_draft_sections",
+          "unsupported_claim_ids"
+        ],
+        "review": [
+          "draft_quality_and_context_boundary"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_draft_sections",
+          "unsupported_claim_ids"
+        ],
+        "review": [
+          "theory_profile_P7"
+        ]
+      }
+    },
+    "P8": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_visual_sources",
+          "missing_visual_references",
+          "extra_display_equations"
+        ],
+        "review": [
+          "figure1_fidelity",
+          "figure1_readability",
+          "visual_evidence"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_visual_sources",
+          "missing_visual_references"
+        ],
+        "review": [
+          "theory_visual_fidelity"
+        ]
+      }
+    },
+    "P9": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_reviewer_reports",
+          "unresolved_major_concerns"
+        ],
+        "review": [
+          "manuscript_review_and_integrity"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_reviewer_reports",
+          "unresolved_major_concerns"
+        ],
+        "review": [
+          "manuscript_review_and_integrity"
+        ]
+      }
+    },
+    "P10": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "unmapped_review_concerns"
+        ],
+        "review": [
+          "revision_and_claim_fidelity"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unmapped_review_concerns"
+        ],
+        "review": [
+          "revision_and_claim_fidelity"
+        ]
+      }
+    },
+    "P11": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "unresolved_major_concerns"
+        ],
+        "review": [
+          "whole_paper_quality"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unresolved_major_concerns"
+        ],
+        "review": [
+          "whole_paper_quality"
+        ]
+      }
+    },
+    "P12": {
+      "empirical": {
+        "files": [
+          "reference-dedup-audit.md"
+        ],
+        "zero": [
+          "unverified_citations",
+          "duplicate_conflicts"
+        ],
+        "review": [
+          "citation_context_support"
+        ]
+      },
+      "theory-only": {
+        "files": [
+          "reference-dedup-audit.md"
+        ],
+        "zero": [
+          "unverified_citations",
+          "duplicate_conflicts"
+        ],
+        "review": [
+          "citation_context_support"
+        ]
+      }
+    },
+    "P13": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_export_assets"
+        ],
+        "review": []
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_export_assets"
+        ],
+        "review": []
+      }
+    },
+    "P14": {
+      "empirical": {
+        "files": [
+          "reference-dedup-audit.md"
+        ],
+        "zero": [
+          "citation_placeholders",
+          "duplicate_conflicts",
+          "unverified_citations"
+        ],
+        "review": [
+          "citation_placement_and_support"
+        ]
+      },
+      "theory-only": {
+        "files": [
+          "reference-dedup-audit.md"
+        ],
+        "zero": [
+          "citation_placeholders",
+          "duplicate_conflicts",
+          "unverified_citations"
+        ],
+        "review": [
+          "citation_placement_and_support"
+        ]
+      }
+    },
+    "P15": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "build_exit_code",
+          "missing_pdf",
+          "stale_sources"
+        ],
+        "review": []
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "build_exit_code",
+          "missing_pdf",
+          "stale_sources"
+        ],
+        "review": []
+      }
+    },
+    "P16": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "length_limit_violations"
+        ],
+        "review": [
+          "completeness_and_proportion"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "length_limit_violations"
+        ],
+        "review": [
+          "completeness_and_proportion"
+        ]
+      }
+    },
+    "P17": {
+      "empirical": {
+        "files": [
+          "paper-guidance-audit.md"
+        ],
+        "zero": [
+          "uncovered_guidance_items"
+        ],
+        "review": [
+          "guidance_fidelity"
+        ]
+      },
+      "theory-only": {
+        "files": [
+          "paper-guidance-audit.md"
+        ],
+        "zero": [
+          "uncovered_guidance_items"
+        ],
+        "review": [
+          "guidance_fidelity"
+        ]
+      }
+    },
+    "P18": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_visual_references",
+          "extra_display_equations"
+        ],
+        "review": [
+          "final_visual_readability_and_meaning"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_visual_references"
+        ],
+        "review": [
+          "theory_visual_readability_and_meaning"
+        ]
+      }
+    },
+    "P19": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "protected_content_changes"
+        ],
+        "review": [
+          "academic_voice_and_fact_preservation"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "protected_content_changes"
+        ],
+        "review": [
+          "academic_voice_and_fact_preservation"
+        ]
+      }
+    },
+    "P20": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "field_limit_violations",
+          "metadata_mismatches",
+          "build_exit_code",
+          "stale_sources"
+        ],
+        "review": [
+          "submission_compliance"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "field_limit_violations",
+          "metadata_mismatches",
+          "build_exit_code",
+          "stale_sources"
+        ],
+        "review": [
+          "submission_compliance"
+        ]
+      }
+    },
+    "P21": {
+      "empirical": {
+        "files": [
+          "experiment-traceability.md",
+          "reference-dedup-audit.md"
+        ],
+        "zero": [
+          "missing_deliverables",
+          "outside_root_paths",
+          "archive_build_exit_code",
+          "package_mismatches"
+        ],
+        "review": [
+          "delivery_product_quality"
+        ]
+      },
+      "theory-only": {
+        "files": [
+          "reference-dedup-audit.md"
+        ],
+        "zero": [
+          "missing_deliverables",
+          "outside_root_paths",
+          "archive_build_exit_code",
+          "package_mismatches"
+        ],
+        "review": [
+          "delivery_product_quality"
+        ]
+      }
+    }
+  }
 }

@@ -21,5 +21,269 @@
     "passed",
     "blocked",
     "superseded"
-  ]
+  ],
+  "quality_gates": {
+    "CCFA-startup": {
+      "empirical": {
+        "files": [
+          "ccfa-startup-packet/startup-decision.md",
+          "ccfa-startup-packet/startup-stage-plan.md",
+          "ccfa-startup-packet/idea-cards.md",
+          "ccfa-startup-packet/prior-art-opportunity-map.md",
+          "ccfa-startup-packet/idea-red-team-review.md",
+          "ccfa-startup-packet/claim-evidence-matrix.md",
+          "ccfa-startup-packet/strong-result-feasibility-contract.md"
+        ],
+        "zero": [
+          "missing_packet_files"
+        ],
+        "review": [
+          "startup_proceed_and_fatal_risks"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_packet_files"
+        ],
+        "review": [
+          "theory_profile_CCFA-startup"
+        ]
+      }
+    },
+    "G0": {
+      "empirical": {
+        "files": [
+          "literature-baseline-matrix.md"
+        ],
+        "zero": [
+          "missing_source_fields"
+        ],
+        "review": [
+          "baseline_strength_and_study_coverage"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_source_fields"
+        ],
+        "review": [
+          "theory_profile_G0"
+        ]
+      }
+    },
+    "G1": {
+      "empirical": {
+        "files": [
+          "dataset-access-log.md"
+        ],
+        "zero": [
+          "failed_selected_dataset_access_checks"
+        ],
+        "review": [
+          "direct_access_and_dataset_fit"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_definition_sources"
+        ],
+        "review": [
+          "theory_profile_G1"
+        ]
+      }
+    },
+    "G2": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_protocol_fields"
+        ],
+        "review": [
+          "task_and_evaluation_validity"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_formal_objects"
+        ],
+        "review": [
+          "theory_profile_G2"
+        ]
+      }
+    },
+    "G3": {
+      "empirical": {
+        "files": [
+          "theoretical-feasibility-audit.md"
+        ],
+        "zero": [
+          "missing_falsification_tests"
+        ],
+        "review": [
+          "mechanism_and_assumptions"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_proof_obligations"
+        ],
+        "review": [
+          "theory_profile_G3"
+        ]
+      }
+    },
+    "G4": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "missing_novelty_search_routes"
+        ],
+        "review": [
+          "novelty_and_non_duplication"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_novelty_search_routes"
+        ],
+        "review": [
+          "theory_profile_G4"
+        ]
+      }
+    },
+    "G5": {
+      "empirical": {
+        "files": [
+          "hardware-profile.md"
+        ],
+        "zero": [
+          "resource_budget_exceedances"
+        ],
+        "review": [
+          "hardware_and_runtime_feasibility"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "resource_budget_exceedances"
+        ],
+        "review": [
+          "theory_profile_G5"
+        ]
+      }
+    },
+    "G6": {
+      "empirical": {
+        "files": [
+          "literature-baseline-matrix.md"
+        ],
+        "zero": [
+          "missing_baseline_roles"
+        ],
+        "review": [
+          "baseline_and_ablation_feasibility"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "missing_theorem_comparators"
+        ],
+        "review": [
+          "theory_profile_G6"
+        ]
+      }
+    },
+    "G7": {
+      "empirical": {
+        "files": [],
+        "zero": [
+          "uncovered_claims"
+        ],
+        "review": [
+          "strong_result_plausibility"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "uncovered_theorem_claims"
+        ],
+        "review": [
+          "theory_profile_G7"
+        ]
+      }
+    },
+    "G8": {
+      "empirical": {
+        "files": [
+          "story-strength-audit.md"
+        ],
+        "zero": [
+          "unresolved_study_fatal_gaps"
+        ],
+        "review": [
+          "story_and_venue_fit"
+        ]
+      },
+      "theory-only": {
+        "files": [],
+        "zero": [
+          "unresolved_study_fatal_gaps"
+        ],
+        "review": [
+          "theory_profile_G8"
+        ]
+      }
+    },
+    "validation": {
+      "empirical": {
+        "files": [
+          "guidance.md"
+        ],
+        "zero": [],
+        "review": [
+          "guidance_scientific_consistency"
+        ]
+      },
+      "theory-only": {
+        "files": [
+          "guidance.md"
+        ],
+        "zero": [],
+        "review": [
+          "theory_profile_validation"
+        ]
+      }
+    },
+    "handoff": {
+      "empirical": {
+        "files": [
+          "guidance.md",
+          "novelty-feasibility-report.md",
+          "scenario-decision-log.md"
+        ],
+        "zero": [
+          "missing_delivery_items"
+        ],
+        "review": []
+      },
+      "theory-only": {
+        "files": [
+          "guidance.md"
+        ],
+        "zero": [
+          "missing_delivery_items"
+        ],
+        "review": []
+      }
+    }
+  }
 }

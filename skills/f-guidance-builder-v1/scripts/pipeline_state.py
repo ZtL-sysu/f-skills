@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from pipeline_quality import snapshot, validate_gate
+
 
 def digest(path):
     h = hashlib.sha256()
@@ -31,25 +33,29 @@ def validate(state, root, complete=False, before=None):
     version = state.get("contract_version")
     if not isinstance(version, str) or not version.strip():
         errors.append("contract_version required")
+    def read_artifact(item):
+        raw = item["path"]
+        path = (root / raw).resolve()
+        if Path(raw).is_absolute() or not path.is_relative_to(root):
+            raise ValueError("artifact outside run root")
+        if not path.is_file() or path.stat().st_size == 0:
+            raise ValueError("missing or empty artifact " + raw)
+        if item["sha256"] != digest(path):
+            raise ValueError("stale hash " + raw)
+        return path
+
     def files_ok(items, label):
         if not isinstance(items, list) or not items:
             errors.append(label + ": nonempty file/hash list required")
             return
-        for item in items:
-            if not isinstance(item, dict):
-                errors.append(label + ": malformed artifact")
-                continue
-            raw = item.get("path")
-            if not isinstance(raw, str) or not raw:
-                errors.append(label + ": path required")
-                continue
-            path = (root / raw).resolve()
-            if Path(raw).is_absolute() or not path.is_relative_to(root):
-                errors.append(label + ": artifact outside run root")
-            elif not path.is_file() or path.stat().st_size == 0:
-                errors.append(label + ": missing or empty artifact " + raw)
-            elif item.get("sha256") != digest(path):
-                errors.append(label + ": stale hash " + raw)
+        try:
+            for item in items:
+                read_artifact(item)
+            if len({item["path"] for item in items}) != len(items):
+                raise ValueError("duplicate artifact paths")
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            errors.append(f"{label}: {exc}")
+
     files_ok(state.get("contract"), "contract")
     profile = state.get("execution_profile", "empirical")
     if profile not in {"empirical", "theory-only"}:
@@ -76,6 +82,13 @@ def validate(state, root, complete=False, before=None):
                 errors.append(row["id"] + ": gate verdict must be pass")
             files_ok(row.get("inputs"), row["id"] + " inputs")
             files_ok(row.get("evidence"), row["id"] + " evidence")
+            try:
+                policy = spec["quality_gates"][row["id"]][profile]
+                for error in validate_gate(state, row, root, policy, read_artifact):
+                    errors.append(f"{row['id']}: {error}")
+            except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+                errors.append(f"{row['id']}: incomplete or invalid quality evidence: {exc}")
+
         else:
             if gap and status in ("running", "blocked"):
                 errors.append(row["id"] + ": work started beyond first unfinished stage")
@@ -122,6 +135,8 @@ def main():
     parser.add_argument("--init", action="store_true", help="create pending ledger, never overwrite")
     parser.add_argument("--complete", action="store_true")
     parser.add_argument("--before", help="require all predecessors passed")
+
+    parser.add_argument("--review-digest", metavar="STAGE", help="fingerprint a proposed review snapshot")
     args = parser.parse_args()
     spec = definition()
     try:
@@ -139,12 +154,18 @@ def main():
         state = json.loads(args.state.read_text(encoding="utf-8"))
         if not isinstance(state, dict):
             raise ValueError("state must be an object")
+        if args.review_digest:
+            row = next((row for row in state["stages"] if row["id"] == args.review_digest), None)
+            if row is None:
+                raise ValueError("unknown review stage")
+            print(snapshot(state, row))
+            return 0
         errors = validate(state, args.state.resolve().parent, args.complete, args.before)
         if errors:
             for error in errors:
                 print("ERROR:", error)
             return 1
-        print("PASS: ordered, current evidence; scientific/visual gate judgment remains required.")
+        print("PASS: ordered evidence and required stage quality gates.")
         return 0
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print("ERROR:", exc)

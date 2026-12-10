@@ -140,17 +140,20 @@ class PipelineProfileTests(unittest.TestCase):
             state["history"].append({"stage": stage, "action": "pass"})
         return state
 
-    def test_legacy_empirical_pipeline_state_still_passes(self):
+    def test_legacy_empirical_pass_flags_require_reacceptance(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             state = self._make_state(root, profile=None)
-            self.assertEqual(pipeline_state.validate(state, root, complete=True), [])
+            self.assertTrue(any("quality evidence" in error for error in pipeline_state.validate(state, root, complete=True)))
 
     def test_theory_only_requires_hash_bound_profile_and_authorization(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             state = self._make_state(root, profile="theory-only")
-            self.assertEqual(pipeline_state.validate(state, root, complete=True), [])
+            state["history"] = []
+            for row in state["stages"]:
+                row.update(status="pending", gate_verdict="pending")
+            self.assertEqual(pipeline_state.validate(state, root, before="P0"), [])
             for key in ("profile", "authorization"):
                 incomplete = dict(state)
                 incomplete.pop(key)

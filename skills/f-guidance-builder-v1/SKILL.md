@@ -13,6 +13,8 @@ When the user explicitly requests a theoretical article without experiments, fir
 
 Read [references/execution-contract.md](references/execution-contract.md) at startup, resume, and correction. Initialize `pipeline-state.json` from `assets/pipeline-definition.json` using `scripts/pipeline_state.py --init` with the state path as its positional argument. Maintain the Markdown ledger as its readable view. Validate `--before <stage-id>` before starting a stage and `--complete` before delivery. The JSON definition is the canonical stage list; the workflow below defines the substantive gates. Record current user preferences and authorized scope once in a versioned run-local contract. This skill does not change the selected model or global settings.
 
+Before recording any stage pass, use [the executable stage acceptance contract](references/stage-acceptance.md). The state validator evaluates source-backed measurements and requires an independent subagent receipt for each judgment rubric. Publish only after `--complete` verifies the entire chain.
+
 ## Overview
 
 Use this skill before `f-research-v1`. Its job is to select or validate a publishable application scenario, then produce a guidance Markdown that satisfies `f-research-v1/references/guidance-file-spec.md` or the bundled copy at `references/f-research-guidance-file-spec.md`. Do not run experiments or write the paper here.

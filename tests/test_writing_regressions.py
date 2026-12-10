@@ -588,6 +588,17 @@ class PipelineAndGuidanceRegressionTests(unittest.TestCase):
         evidence.write_text("Stage P0 evidence.\n", encoding="utf-8")
         rows = [{"id": stage, "status": "pending", "contract_version": "v1", "inputs": [], "evidence": [], "gate_verdict": "pending"} for stage in spec["stages"]]
         rows[0].update({"status": "passed", "gate_verdict": "pass", "inputs": [{"path": "contract.md", "sha256": digest(contract)}], "evidence": [{"path": "evidence.md", "sha256": digest(evidence)}]})
+        keys = spec["quality_gates"]["P0"]["empirical"]["zero"]
+        diagnostics = root / "diagnostics.json"
+        diagnostics.write_text(json.dumps({key: [] for key in keys}), encoding="utf-8")
+        measurements = root / "measurements.json"
+        measurements.write_text(json.dumps({"checks": {
+            key: [{"op": "empty", "actual": {"source": diagnostics.name, "keys": [key]}}]
+            for key in keys
+        }}), encoding="utf-8")
+        rows[0]["measurements"] = measurements.name
+        rows[0]["evidence"].extend({"path": path.name, "sha256": digest(path)}
+                                   for path in (diagnostics, measurements))
         return {"schema_version": 1, "pipeline": spec["pipeline"], "contract_version": "v1", "contract": [{"path": "contract.md", "sha256": digest(contract)}], "stages": rows, "history": [{"stage": spec["stages"][0], "action": "pass"}]}
 
     def test_pipeline_state_valid_ordered_then_rejects_unordered_and_stale(self):

@@ -8,7 +8,7 @@ This skill is a dispatcher. Prefer installed skills by name. If they are unavail
 |---|---|---|
 | `autoresearchclaw`, `AutoResearchClaw`, `researchclaw` | `autoresearch` plus local AutoResearchClaw CLI | `bundled-skills/0-autoresearch-skill` |
 | `nature skills`, Nature-style plots | `nature-figure` | `bundled-skills/nature-figure` |
-| `image2`, GPT draw, overall/framework figure | GPT's own image-generation capability, invoked directly after the complete paper is understood; do not use Nature skills for the overall Figure 1 | none; not a skill dependency |
+| Overall/framework figure | Select the runtime's available image-generation tool after reading the full draft. Follow the Figure 1 style and acceptance contract. | Runtime image capability |
 | `paper skills`, paragraph expansion | `paper-refine`, `paper-polish-workflow`, `ml-paper-writing` | matching folders |
 | TeX compile, PDF build, LaTeX errors | `paper-compile` | `bundled-skills/paper-compile` |
 | `humanizer` | `humanizer` | `bundled-skills/humanizer` |

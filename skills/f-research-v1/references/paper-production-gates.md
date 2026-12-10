@@ -95,8 +95,8 @@ For Figure 1, the overall framework/architecture figure:
 
 1. Read the full draft first.
 2. Extract the core mechanism and contribution.
-3. Use the user's reference-template style, `references/framework-figure-style.md`, and `assets/framework-figure-prompt-template.md` to construct a GPT image-generation prompt.
-4. Create the figure with GPT's own image-generation model (`image2` in the user's wording). This is not a Nature-skill dependency.
+3. Use the user's reference-template style, `references/framework-figure-style.md`, and `assets/framework-figure-prompt-template.md` to construct a model-independent image-generation prompt.
+4. Resolve the available image-generation capability at runtime, then generate and log the actual tool used. Default to zero displayed formulas and allow at most one indispensable short expression.
 5. If the first image misses the method or deviates from the reference style, revise the prompt and regenerate until the architecture matches the paper.
 6. Insert the figure into the paper and write a caption that explains the mechanism, not just the visual components.
 7. Do not use `nature-figure` or any Nature skill to create this overall figure; Nature skills are for data visualizations and result artifacts.

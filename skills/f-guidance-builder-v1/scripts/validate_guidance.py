@@ -131,13 +131,18 @@ def validate(text: str, strict: bool = False, study_mode: str = "empirical") -> 
     return errors
 
 
-def validate_packet(packet: Path) -> list[str]:
-    errors = []
-    required = [
+PACKET_FILES = (
         "startup-stage-plan.md", "idea-cards.md", "prior-art-opportunity-map.md",
         "idea-red-team-review.md", "claim-evidence-matrix.md",
         "strong-result-feasibility-contract.md", "startup-decision.md",
-    ]
+)
+STUDY_FILES = ("paper-cards.md", "narrative-moves.md", "experiment-matrix-template.md",
+             "execution-conventions.md", "gap-analysis.md", "contract-delta.md")
+
+
+def validate_packet(packet: Path) -> list[str]:
+    errors = []
+    required = PACKET_FILES
     for name in required:
         path = packet / name
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
@@ -202,9 +207,7 @@ def validate_packet(packet: Path) -> list[str]:
 
 def validate_top_venue_study(study: Path) -> list[str]:
     """Check artifact presence only; reviewers must assess content and sources."""
-    names = ("paper-cards.md", "narrative-moves.md", "experiment-matrix-template.md",
-             "execution-conventions.md", "gap-analysis.md", "contract-delta.md")
-    return [f"missing or empty top-venue artifact: {name}" for name in names
+    return [f"missing or empty top-venue artifact: {name}" for name in STUDY_FILES
             if not (study / name).is_file() or not (study / name).read_text(encoding="utf-8").strip()]
 
 
