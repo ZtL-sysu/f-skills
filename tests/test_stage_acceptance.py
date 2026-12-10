@@ -74,3 +74,27 @@ def test_p5_reloads_measured_result_against_locked_threshold(tmp_path):
     assert validate() == []
     state["stages"][0]["targets"] = "different-lock.json"
     assert any("differ from the P1A lock" in error for error in validate())
+
+
+def test_builder_review_cannot_be_reused_for_another_revision(tmp_path):
+    builder_quality = load("f-guidance-builder-v1", "pipeline_quality")
+    policy = {"files": [], "zero": [], "review": ["story"]}
+    scope = artifact(tmp_path, "contract.md", "Authorized scope")
+    state = {"pipeline": "f-guidance-builder-v1", "contract_version": "v1", "contract": [scope]}
+    evidence = artifact(tmp_path, "story.md", "Story evidence")
+    row = {"id": "G8", "inputs": [scope], "evidence": [evidence],
+           "artifact_dir": "revisions/v1", "producer_id": "producer"}
+    row["review_receipt"] = artifact(tmp_path, "review.json", {
+        "input_digest": builder_quality.snapshot(state, row),
+        "execution": "independent-agent",
+        "execution_ref": "fixture-review",
+        "agent_id": "reviewer",
+        "criteria": {"story": {"verdict": "pass", "finding": "Linked story evidence", "evidence": ["story.md"]}},
+    })
+
+    def validate():
+        return builder_quality.validate_gate(state, row, tmp_path, policy, lambda item: tmp_path / item["path"])
+
+    assert validate() == []
+    row["artifact_dir"] = "revisions/v2"
+    assert "review snapshot is stale" in validate()

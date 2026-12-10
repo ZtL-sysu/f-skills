@@ -8,7 +8,7 @@ from decimal import Decimal, InvalidOperation
 def snapshot(state, row):
     """Bind review to stage, contract and exact producer artifacts, excluding the review itself."""
     fields = {key: row[key] for key in ('id', 'inputs', 'evidence')}
-    for key in ('measurements', 'targets', 'producer_id', 'gate_basis', 'actual_executor'):
+    for key in ('measurements', 'targets', 'producer_id', 'gate_basis', 'actual_executor', 'artifact_dir'):
         if key in row:
             fields[key] = row[key]
     fields.update({key: state[key] for key in ('pipeline', 'contract_version', 'contract')})
